@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Trabajos · JP</title>
+<meta name="description" content="Trabajos de imagen e infraestructura de JP: marcas, fotografía y software para comercios y emprendimientos.">
+<link rel="canonical" href="https://jpservicios.github.io/trabajos.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jpservicios.github.io/trabajos.html">
+<meta property="og:image" content="https://jpservicios.github.io/assets/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JP · Imagen e infraestructura para comercios">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Trabajos · JP">
+<meta property="og:description" content="Trabajos de imagen e infraestructura de JP: marcas, fotografía y software para comercios y emprendimientos.">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#1e40af">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/tema.js"></script>
+<link rel="stylesheet" href="assets/css/estilos.css">
+<link rel="stylesheet" href="assets/css/fondo.css">
+<script src="assets/js/trabajos-datos.js" defer></script>
+<script src="assets/js/comun.js" defer></script>
+<script src="assets/js/fondo.js" defer></script>
+<script src="assets/js/trabajos.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <div class="ancho">
+    <a class="logo" href="./" aria-label="JP, inicio"><img class="en-claro" src="assets/img/jp-azul.svg" alt="" width="45" height="44"><img class="en-oscuro" src="assets/img/jp-blanco.svg" alt="" width="45" height="44"></a>
+    <nav id="nav" aria-label="Principal">
+      <a href="./#servicios">Servicios</a>
+      <a href="trabajos.html" aria-current="page">Trabajos</a>
+      <a href="./#proceso">Cómo trabajo</a>
+      <a href="./#preguntas">Preguntas</a>
+      <a class="boton chico" href="./#contacto">Pedir diagnóstico</a>
+    </nav>
+    <button class="tema" id="tema" type="button" role="switch" aria-checked="true" aria-label="Modo oscuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <i></i>
+    </button>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="titular">
+  <div class="ancho">
+    <h1>Trabajos</h1>
+    <p class="bajada">Imagen e infraestructura son partes de lo mismo. Podés pedir una, la otra o las dos.</p>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabajos">
+      <button type="button" data-filtro="todo" aria-pressed="true">Todo</button>
+      <button type="button" data-filtro="diseno" aria-pressed="false">Imagen</button>
+      <button type="button" data-filtro="infraestructura" aria-pressed="false">Infraestructura</button>
+      <button type="button" data-filtro="integral" aria-pressed="false">Las dos juntas</button>
+    </div>
+  </div>
+</section>
+<section class="obra"><div class="ancho">
+  <h2 class="solo-lector">Listado</h2>
+  <p class="solo-lector" id="cuenta" role="status"></p>
+  <div class="grilla-obra" id="grilla"></div>
+  <noscript><p>El listado de trabajos necesita JavaScript.</p></noscript>
+</div></section>
+<section class="contacto cierre"><div class="ancho"><h2>¿Qué parte necesita tu negocio?</h2><a class="boton" href="./#servicios">Elegir servicios</a></div></section>
+</main>
+
+<dialog id="ficha" aria-labelledby="f-titulo">
+  <div class="f-barra"><p id="f-tipo"></p><button class="secundario" id="f-cerrar" type="button">Cerrar</button></div>
+  <div class="f-cuerpo">
+    <div class="f-visor"><button id="f-antes" type="button" aria-label="Imagen anterior">‹</button><img id="f-imagen" alt=""><button id="f-despues" type="button" aria-label="Imagen siguiente">›</button></div>
+    <div class="f-minis" id="f-minis"></div>
+    <div class="f-texto"><div><h2 id="f-titulo"></h2><p id="f-resumen"></p></div><div><ul id="f-puntos"></ul><div class="f-acciones"><a class="boton" id="f-pedir" href="./#contacto">Quiero algo así</a><a class="secundario" id="f-manual" target="_blank" rel="noopener" hidden>Ver manual de marca</a></div></div></div>
+    <nav class="f-nav" aria-label="Otros proyectos"><button id="f-previo" type="button"><small>‹ Proyecto anterior</small><b></b></button><button id="f-proximo" type="button"><small>Proyecto siguiente ›</small><b></b></button></nav>
+  </div>
+</dialog>
+
+<footer class="pie">
+  <div class="ancho">
+    <img src="assets/img/jp-blanco.svg" alt="JP" width="49" height="48">
+    <p>Imagen e infraestructura para comercios y pymes.<br>Rosario, Santa Fe.</p>
+    <nav aria-label="Pie"><a href="./#servicios">Servicios</a><a href="trabajos.html">Trabajos</a><a href="./#contacto">Contacto</a><a href="https://www.instagram.com/jpaquez.ros/" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+  </div>
+</footer>
+<button class="arriba" id="arriba" type="button" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+</body>
+</html>

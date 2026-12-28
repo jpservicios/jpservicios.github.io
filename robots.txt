@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jpservicios.github.io/sitemap.xml

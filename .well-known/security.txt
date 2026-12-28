@@ -1,0 +1,4 @@
+Contact: mailto:jpaquezros@gmail.com
+Canonical: https://jpservicios.github.io/.well-known/security.txt
+Preferred-Languages: es
+Expires: 2027-12-01T00:00:00Z
