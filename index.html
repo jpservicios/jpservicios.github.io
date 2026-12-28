@@ -96,14 +96,14 @@
     <p class="intro" data-ver>Uno, dos o todos. Son dos mitades de un mismo trabajo, y cada servicio también funciona por su cuenta.</p>
     <div class="mitades">
       <div class="mitad" data-ver><h3>Infraestructura</h3><p>Lo que hace andar el negocio.</p><ul>
-        <li><button class="llave" type="button" aria-pressed="false" data-servicio="soporte" data-nombre="Soporte IT"><i></i><span><b>Soporte IT</b><em>Que la caja no falle con gente esperando.</em><small>Auditoría en el local, hardware y almacenamiento, mantenimiento de Windows, copias de seguridad</small></span></button></li>
-        <li><button class="llave" type="button" aria-pressed="false" data-servicio="gestor" data-nombre="Software de gestión"><i></i><span><b>Software de gestión</b><em>Stock, agenda y clientes fuera del cuaderno.</em><small>Programa a medida</small></span></button></li>
-        <li><button class="llave" type="button" aria-pressed="false" data-servicio="reportes" data-nombre="Monitoreo y reportes"><i></i><span><b>Monitoreo y reportes</b><em>Enterarte antes de que algo se rompa.</em><small>Revisiones periódicas, alertas, informe en PDF o HTML, resumen para WhatsApp</small></span></button></li>
+        <li><button class="llave" type="button" aria-pressed="false" data-servicio="soporte" data-texto="revisar las computadoras del negocio y tener copias de seguridad" data-nombre="Soporte IT"><i></i><span><b>Soporte IT</b><em>Que la caja no falle con gente esperando.</em><small>Auditoría en el local, hardware y almacenamiento, mantenimiento de Windows, copias de seguridad</small></span></button></li>
+        <li><button class="llave" type="button" aria-pressed="false" data-servicio="gestor" data-texto="un programa a medida para ordenar stock, agenda y clientes" data-nombre="Software de gestión"><i></i><span><b>Software de gestión</b><em>Stock, agenda y clientes fuera del cuaderno.</em><small>Programa a medida</small></span></button></li>
+        <li><button class="llave" type="button" aria-pressed="false" data-servicio="reportes" data-texto="monitoreo de los equipos, con avisos y reportes" data-nombre="Monitoreo y reportes"><i></i><span><b>Monitoreo y reportes</b><em>Enterarte antes de que algo se rompa.</em><small>Revisiones periódicas, alertas, informe en PDF o HTML, resumen para WhatsApp</small></span></button></li>
       </ul></div>
       <div class="mitad" data-ver><h3>Imagen</h3><p>Lo que ven tus clientes.</p><ul>
-        <li><button class="llave" type="button" aria-pressed="false" data-servicio="marca" data-nombre="Marca y piezas"><i></i><span><b>Marca y piezas</b><em>Que te reconozcan en la calle y en las redes.</em><small>Logo e identidad, tarjetas y etiquetas, piezas para Meta Business Suite</small></span></button></li>
-        <li><button class="llave" type="button" aria-pressed="false" data-servicio="foto" data-nombre="Fotografía comercial"><i></i><span><b>Fotografía comercial</b><em>Que tus productos se vean como son.</em><small>Fotos de producto, del local y de eventos</small></span></button></li>
-        <li><button class="llave" type="button" aria-pressed="false" data-servicio="google" data-nombre="Presencia en Google"><i></i><span><b>Presencia en Google</b><em>Que te encuentren con el horario correcto.</em><small>Auditoría en Google Maps, optimización de Google Business Profile</small></span></button></li>
+        <li><button class="llave" type="button" aria-pressed="false" data-servicio="marca" data-texto="trabajar la marca y las piezas para redes" data-nombre="Marca y piezas"><i></i><span><b>Marca y piezas</b><em>Que te reconozcan en la calle y en las redes.</em><small>Logo e identidad, tarjetas y etiquetas, piezas para Meta Business Suite</small></span></button></li>
+        <li><button class="llave" type="button" aria-pressed="false" data-servicio="foto" data-texto="fotos de mis productos y del local" data-nombre="Fotografía comercial"><i></i><span><b>Fotografía comercial</b><em>Que tus productos se vean como son.</em><small>Fotos de producto, del local y de eventos</small></span></button></li>
+        <li><button class="llave" type="button" aria-pressed="false" data-servicio="google" data-texto="mejorar cómo aparece mi negocio en Google" data-nombre="Presencia en Google"><i></i><span><b>Presencia en Google</b><em>Que te encuentren con el horario correcto.</em><small>Auditoría en Google Maps, optimización de Google Business Profile</small></span></button></li>
       </ul></div>
     </div>
     <div class="resumen" id="resumen"><p id="elegidos" aria-live="polite">Tocá un servicio para encenderlo.</p><a class="boton" id="pedir" href="#contacto">Pedir diagnóstico</a></div>
@@ -205,7 +205,7 @@
     <form id="formulario" novalidate>
       <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="80" required aria-describedby="e-nombre"><p class="error" id="e-nombre"></p></div>
       <div class="campo"><label for="negocio">Tu negocio <span>(opcional)</span></label><input id="negocio" name="negocio" autocomplete="organization" maxlength="100"></div>
-      <div class="campo"><label for="mensaje">Contame un poco</label><textarea id="mensaje" name="mensaje" rows="4" maxlength="800" required aria-describedby="e-mensaje"></textarea><p class="error" id="e-mensaje"></p></div>
+      <div class="campo"><label for="mensaje">Contame un poco</label><textarea id="mensaje" name="mensaje" autocomplete="off" rows="4" maxlength="800" required aria-describedby="e-mensaje"></textarea><p class="error" id="e-mensaje"></p></div>
       <label class="tilde"><input type="checkbox" id="promo" name="promo" checked> Quiero la promo lanzamiento (50% de descuento)</label>
       <button class="boton" type="submit">Continuar en WhatsApp</button>
       <p class="nota" id="aviso" role="status">Se abre WhatsApp con el mensaje escrito y vos decidís si lo enviás. Esta web no guarda tus datos.</p>

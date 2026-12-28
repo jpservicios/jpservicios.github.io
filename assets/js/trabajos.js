@@ -13,7 +13,7 @@
     pts.firstChild.className = "si";
     marco.append(img, pts);
     const etiqueta = crear("span", "area" + (t.areas.length === 2 ? " doble" : ""), area(t));
-    a.append(marco, etiqueta, crear("h3", "", t.titulo), crear("p", "", t.tipo));
+    a.append(marco, etiqueta, crear("h3", "", t.tipo), crear("p", "", t.titulo));
     // Al recorrer la tarjeta con el mouse se ven otras imágenes del trabajo.
     let n = 0;
     const ver = (i) => { if (i === n) return; n = i; img.src = `assets/trabajos/${t.id}/m${i + 1}.jpg`; [...pts.children].forEach((p, j) => p.classList.toggle("si", j === i)); };
@@ -70,14 +70,15 @@
     t = T.find((x) => x.id === id);
     if (!t) return;
     $("f-tipo").textContent = area(t);
-    $("f-titulo").textContent = t.titulo;
+    $("f-titulo").textContent = t.tipo;
+    $("f-nombre").textContent = t.titulo;
     $("f-resumen").textContent = t.resumen;
     $("f-puntos").replaceChildren(...t.puntos.map((p) => crear("li", "", p)));
     $("f-pedir").href = `./?quiero=${t.pide.join(",")}#contacto`;
     $("f-manual").hidden = !t.manual;
     if (t.manual) $("f-manual").href = t.manual;
-    $("f-previo").querySelector("b").textContent = vecino(-1).titulo;
-    $("f-proximo").querySelector("b").textContent = vecino(1).titulo;
+    $("f-previo").querySelector("b").textContent = vecino(-1).tipo;
+    $("f-proximo").querySelector("b").textContent = vecino(1).tipo;
     $("f-minis").replaceChildren(...Array.from({ length: t.fotos }, (_, i) => {
       const b = crear("button"), img = crear("img");
       b.type = "button"; b.setAttribute("aria-label", `Ver imagen ${i + 1}`);

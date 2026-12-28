@@ -35,11 +35,33 @@
     ], { duration: 760 });
   });
 
+  function validar(campo, texto) {
+    const mal = !campo.value.trim();
+    campo.setAttribute("aria-invalid", String(mal));
+    $("e-" + campo.id).textContent = mal ? texto : "";
+    return !mal;
+  }
+
   // ---------- Servicios: lo encendido viaja en el mensaje de WhatsApp ----------
   const llaves = [...document.querySelectorAll(".llave")];
   const elegidos = new Set();
   const nombresElegidos = () => llaves.filter((l) => elegidos.has(l.dataset.servicio)).map((l) => l.dataset.nombre);
+  // Lo elegido se escribe en «Contame un poco». Si la persona ya cambió ese texto, se respeta el suyo.
+  const mensaje = $("mensaje");
+  let borrador = "";
+  function redactar() {
+    const textos = llaves.filter((l) => elegidos.has(l.dataset.servicio)).map((l) => l.dataset.texto);
+    const nuevo = !textos.length ? "" : textos.length === 1 ? `Necesito ${textos[0]}.` : `Necesito:\n${textos.map((t) => "- " + t).join("\n")}`;
+    const actual = mensaje.value;
+    if (nuevo === borrador) return;
+    if (!actual.trim()) mensaje.value = nuevo;
+    else if (!borrador) mensaje.value = nuevo + "\n\n" + actual;
+    else if (actual.includes(borrador)) mensaje.value = actual.replace(borrador, () => nuevo).trim();
+    borrador = nuevo;
+    if (nuevo && mensaje.getAttribute("aria-invalid") === "true") validar(mensaje, "");
+  }
   function sincronizar() {
+    redactar();
     for (const l of llaves) l.setAttribute("aria-pressed", String(elegidos.has(l.dataset.servicio)));
     const nombres = nombresElegidos();
     $("elegidos").textContent = !nombres.length ? "Tocá un servicio para encenderlo." : nombres.length === llaves.length ? "Todo encendido: imagen e infraestructura completos." : `Encendiste: ${nombres.join(", ")}.`;
@@ -132,12 +154,6 @@
 
   // ---------- Contacto ----------
   document.querySelector("[data-promo]").addEventListener("click", () => { $("promo").checked = true; });
-  const validar = (campo, texto) => {
-    const mal = !campo.value.trim();
-    campo.setAttribute("aria-invalid", String(mal));
-    $("e-" + campo.id).textContent = mal ? texto : "";
-    return !mal;
-  };
   $("duda").addEventListener("submit", (e) => {
     e.preventDefault();
     const pregunta = $("pregunta");
@@ -147,7 +163,7 @@
   });
   $("formulario").addEventListener("submit", (e) => {
     e.preventDefault();
-    const nombre = $("nombre"), mensaje = $("mensaje");
+    const nombre = $("nombre");
     const okNombre = validar(nombre, "Escribí tu nombre.");
     const okMensaje = validar(mensaje, "Contame en una línea qué necesitás.");
     if (!okNombre || !okMensaje) { (okNombre ? mensaje : nombre).focus(); return; }
@@ -155,7 +171,8 @@
     const nombres = nombresElegidos();
     const texto = [
       `Hola JP, soy ${nombre.value.trim()}${negocio ? `, de ${negocio}` : ""}.`,
-      nombres.length ? `Necesito: ${nombres.join(", ")}.` : "Quiero un diagnóstico para saber qué necesito.",
+      // Si el texto sugerido sigue en el mensaje, no hace falta repetir los servicios.
+      !nombres.length ? "Quiero un diagnóstico para saber qué necesito." : mensaje.value.includes(borrador) ? "" : `Servicios elegidos: ${nombres.join(", ")}.`,
       mensaje.value.trim(),
       $("promo").checked ? "Me interesa la promo lanzamiento." : ""
     ].filter(Boolean).join("\n\n");

@@ -196,6 +196,7 @@ label{font-weight:600;font-size:.94rem;display:block}
 label span{font-weight:400;color:var(--tenue)}
 input:not([type=checkbox]),textarea{width:100%;margin-top:6px;min-height:48px;padding:11px 14px;border:1px solid var(--control);border-radius:10px;background:var(--tarjeta);color:var(--tinta);font:400 1rem/1.4 Poppins,system-ui,sans-serif}
 textarea{resize:vertical}
+#mensaje{field-sizing:content;min-height:116px;max-height:340px}
 [aria-invalid=true]{border:2px solid var(--tinta)!important}
 .error{font-size:.88rem;font-weight:600;margin-top:6px}.error:empty{display:none}
 .tilde{display:flex;gap:12px;align-items:center;font-weight:500;min-height:44px}
@@ -260,7 +261,7 @@ dialog[open]{animation:entrar .3s ease-out}
 .f-minis button:hover,.f-minis [aria-pressed=true]{opacity:1}.f-minis [aria-pressed=true]{outline:3px solid var(--ambar)}
 .f-minis img{width:100%;height:100%;object-fit:cover}
 .f-texto{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--e3) var(--e4);padding:22px 4px 8px}
-.f-texto h2{font-size:1.9rem;margin-bottom:10px}.f-texto p{color:var(--cuerpo);font-size:1.05rem}
+.f-texto h2{font-size:1.9rem;margin-bottom:4px}.f-texto p{color:var(--cuerpo);font-size:1.05rem}.f-texto .f-nombre{font-weight:600;color:var(--tenue);margin-bottom:12px}
 .f-texto ul{padding-left:1.2em;margin-bottom:20px;color:var(--cuerpo)}.f-texto li{margin-bottom:5px}.f-texto li::marker{color:var(--ambar)}
 .f-acciones{display:flex;flex-wrap:wrap;gap:12px}
 a.secundario{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none}

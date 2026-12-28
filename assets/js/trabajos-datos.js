@@ -1,6 +1,7 @@
 "use strict";
 /* Trabajos que muestra la web. Para sumar uno: carpeta en assets/trabajos/<id>/
    con 1.jpg, 2.jpg… (hasta 1400 px) y m1.jpg, m2.jpg, m3.jpg (720 px, para la tarjeta).
+   tipo: qué es, va en grande. titulo: el nombre, va debajo.
    areas: "diseno", "infraestructura" o las dos. pide: servicio que se preselecciona. rotulo (opcional): reemplaza al nombre del área.
    manual (opcional): PDF del manual de marca, en assets/manuales/. */
 window.TRABAJOS = [
@@ -34,7 +35,7 @@ window.TRABAJOS = [
   { id: "autocontrol", titulo: "AutoControl", tipo: "App para el control del vehículo", areas: ["infraestructura"], fotos: 4, pide: ["gestor"],
     resumen: "Kilometraje, service, papeles, patentes y gastos del auto, con avisos antes de cada vencimiento.",
     puntos: ["Plan de service por kilómetros o por tiempo", "Papeles con foto o PDF adjunto", "GPS y mapa con navegación"] },
-  { id: "markdown", titulo: "Convertidor a Markdown", tipo: "Programa de escritorio", areas: ["infraestructura"], fotos: 4, pide: ["gestor"],
+  { id: "markdown", titulo: "Convertidor a Markdown", tipo: "Programa para convertir documentos", areas: ["infraestructura"], fotos: 4, pide: ["gestor"],
     resumen: "Pasa documentos de Word, Excel, PowerPoint y PDF a un formato de texto simple, de a uno o por carpeta.",
     puntos: ["Se instala como cualquier programa", "Windows y macOS"] },
   { id: "transcriptor", titulo: "Transcriptor", tipo: "App de audio a texto", areas: ["infraestructura"], fotos: 4, pide: ["gestor"],
